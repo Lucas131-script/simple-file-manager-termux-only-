@@ -19,18 +19,24 @@ def moveFile(file, folder):
 	source = os.path.join(path, file)
 	destination = os.path.join(path, folder)
 	shutil.move(source, destination)
-
-
-def checkFile():
-	for File in os.listdir(path):
-		if File.lower().endswith((".mp3",".mp4",".wav")):
-			moveFile(File,"Music")
-		else if File.lower().endswith((".jpeg", ".jpg", ".png", ".webp")):
-			moveFile(File,"Images")
-		else if File.lower().endswith((".py", ".cpp", ".js", ".c", ".cs")):
-			moveFile(File,"Programming")
-		else if File.lower().endswith((".exe",".apk")):
-			moveFile(File, "Apps")
-		else:
-			moveFile(File, "Apps")
-checkFile()
+extensions = {
+	".mp3": "Music",
+	".mp4": "Music",
+	".wav": "Music",
+	".jpeg": "Images",
+	".jpg": "Images",
+	".png": "Images",
+	".webp": "Images",
+	".py": "Programming",
+	".cpp": "Programming",
+	".c": "Programming",
+	".js": "Programming",
+	".cs": "Programming",
+	".exe": "Apps",
+	".apk": "Downloads"
+}
+for file in os.listdir(path):
+	if os.path.isfile(os.path.join(path, file)):
+		name, extension = os.path.splitext(file)
+		folder = extensions[extension]
+		moveFile(file,folder)
