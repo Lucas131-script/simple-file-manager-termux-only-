@@ -38,5 +38,6 @@ extensions = {
 for file in os.listdir(path):
 	if os.path.isfile(os.path.join(path, file)):
 		name, extension = os.path.splitext(file)
-		folder = extensions[extension]
+		folder = extensions[get.extension]
 		moveFile(file,folder)
+		
